@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning].
 
 - [PR-143](https://github.com/itk-dev/ai-screening/pull/143)
   - Updated Drupal core to 11.4.14 (security update).
-  - Updated the symfony/* and twig/* packages that have security advisories.
+  - Updated the `symfony/*` and `twig/*` packages that have security advisories.
   - Updated the itkdev-docker templates. nginx blocks the Drupal maintenance scripts and sends only valid CSS and
     JS aggregate names to PHP.
   - Added the `/cron-metrics` endpoint. The `ITKMetricsAuth` traefik middleware protects it.
