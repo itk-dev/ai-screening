@@ -1,0 +1,9 @@
+uuid: 6bd1de45-c256-4f77-981b-d629f4ca4237
+langcode: da
+status: true
+dependencies: {  }
+id: question_editor
+label: 'Question editor'
+weight: 5
+is_admin: false
+permissions: {  }
