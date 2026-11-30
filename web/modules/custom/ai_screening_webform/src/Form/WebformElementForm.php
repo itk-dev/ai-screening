@@ -7,6 +7,7 @@ namespace Drupal\ai_screening_webform\Form;
 use Drupal\Component\Utility\NestedArray;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Link;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\webform\WebformInterface;
@@ -54,7 +55,7 @@ final class WebformElementForm extends FormBase {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
-    ['element' => $element] = $this->getParameters();
+    ['webform' => $webform, 'element' => $element] = $this->getParameters();
 
     $addElement = function (string $key, TranslatableMarkup $title) use (&$form, $element) {
       if ($this->currentUser->hasPermission('administer webform element ' . $key) && ($element['#' . $key] ?? NULL)) {
@@ -95,6 +96,16 @@ final class WebformElementForm extends FormBase {
       'submit' => [
         '#type' => 'submit',
         '#value' => $this->t('Update question'),
+      ],
+      'cancel' => Link::createFromRoute(
+        $this->t('Back to question list'),
+        'ai_screening_webform.webform_elements',
+        [
+          'webform' => $webform->id(),
+        ]
+      )->toRenderable() + [
+          // @fixme: The action-link class (probably) depends on a specific theme.
+        '#attributes' => ['class' => ['action-link']],
       ],
     ];
 
