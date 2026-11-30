@@ -1,0 +1,11 @@
+ai_screening_webform.webform_element:
+  path: "/admin/ai-screening/webform/{webform}/{element}"
+  defaults:
+    _form: 'Drupal\ai_screening_webform\Form\WebformElementForm'
+    _title_callback: 'Drupal\ai_screening_webform\Form\WebformElementForm::getTitle'
+  options:
+    parameters:
+      webform:
+        type: "entity:webform"
+  requirements:
+    _permission: "administer webform elements"

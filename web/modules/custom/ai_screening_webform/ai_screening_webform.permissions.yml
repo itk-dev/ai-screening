@@ -1,0 +1,10 @@
+administer webform elements:
+  title: "Administer webform elements"
+administer webform element title:
+  title: "Administer webform element title"
+administer webform element description:
+  title: "Administer webform element description"
+administer webform element help_title:
+  title: "Administer webform element help title"
+administer webform element help:
+  title: "Administer webform element help"

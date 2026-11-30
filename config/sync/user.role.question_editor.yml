@@ -1,9 +1,18 @@
 uuid: 6bd1de45-c256-4f77-981b-d629f4ca4237
 langcode: da
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - ai_screening_webform
+    - contextual
+    - system
 id: question_editor
 label: 'Question editor'
 weight: 5
 is_admin: false
-permissions: {  }
+permissions:
+  - 'access contextual links'
+  - 'administer webform element help'
+  - 'administer webform element title'
+  - 'administer webform elements'
+  - 'view the administration theme'
