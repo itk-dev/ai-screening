@@ -35,7 +35,7 @@ $config['openid_connect.client.generic']['settings']['end_session_endpoint'] = '
 
 $config['openid_connect.settings']['role_mappings']['administrator'] = ['Administrator']; // Check these with your IdP provider
 $config['openid_connect.settings']['role_mappings']['editor'] = ['Redaktoer']; // Check these with your IdP provider
-$config['openid_connect.settings']['role_mappings']['question_editor'] = ['Redaktoer']; // Check these with your IdP provider
+$config['openid_connect.settings']['role_mappings']['question_editor'] = ['@todo we need a new group!']; // Check these with your IdP provider
 
 // Custom label on log in button.
 $settings['locale_custom_strings_en'][''] = [
