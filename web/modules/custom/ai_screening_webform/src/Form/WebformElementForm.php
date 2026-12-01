@@ -7,8 +7,6 @@ namespace Drupal\ai_screening_webform\Form;
 use Drupal\Component\Utility\NestedArray;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\Core\Link;
-use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\webform\WebformInterface;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -27,11 +25,6 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final class WebformElementForm extends FormBase {
 
-  public function __construct(
-    private readonly AccountInterface $currentUser,
-  ) {
-  }
-
   /**
    * {@inheritdoc}
    */
@@ -48,7 +41,7 @@ final class WebformElementForm extends FormBase {
     return $this->t('Edit %element on %webform', [
       '%webform' => $webform->label(),
       '%element' => $element['#title'],
-    ]);
+    ], options: ['context' => 'ai_screening_webform']);
   }
 
   /**
@@ -58,7 +51,7 @@ final class WebformElementForm extends FormBase {
     ['webform' => $webform, 'element' => $element] = $this->getParameters();
 
     $addElement = function (string $key, TranslatableMarkup $title) use (&$form, $element) {
-      if ($this->currentUser->hasPermission('administer webform element ' . $key) && ($element['#' . $key] ?? NULL)) {
+      if ($this->currentUser()->hasPermission('administer webform element ' . $key) && ($element['#' . $key] ?? NULL)) {
         $textFormat = match($key) {
           // @todo Make this configurable.
           'description', 'help' => 'simple_editor',
@@ -75,10 +68,10 @@ final class WebformElementForm extends FormBase {
       }
     };
 
-    $addElement('title', $this->t('Title'));
-    $addElement('description', $this->t('Description'));
-    $addElement('help_title', $this->t('Help title'));
-    $addElement('help', $this->t('Help text'));
+    $addElement('title', $this->t('Title', options: ['context' => 'ai_screening_webform']));
+    $addElement('description', $this->t('Description', options: ['context' => 'ai_screening_webform']));
+    $addElement('help_title', $this->t('Help title', options: ['context' => 'ai_screening_webform']));
+    $addElement('help', $this->t('Help text', options: ['context' => 'ai_screening_webform']));
 
     if (0 === count($form['element'] ?? [])) {
       // No fields are editable by the user.
@@ -95,17 +88,7 @@ final class WebformElementForm extends FormBase {
       '#type' => 'actions',
       'submit' => [
         '#type' => 'submit',
-        '#value' => $this->t('Update question'),
-      ],
-      'cancel' => Link::createFromRoute(
-        $this->t('Back to question list'),
-        'ai_screening_webform.webform_elements',
-        [
-          'webform' => $webform->id(),
-        ]
-      )->toRenderable() + [
-          // @fixme: The action-link class (probably) depends on a specific theme.
-        '#attributes' => ['class' => ['action-link']],
+        '#value' => $this->t('Update element', options: ['context' => 'ai_screening_webform']),
       ],
     ];
 
@@ -137,8 +120,19 @@ final class WebformElementForm extends FormBase {
       $webform->setElements($elements);
       $webform->save();
 
-      $this->messenger()->addStatus($this->t('Question updated.'));
-      $form_state->setRedirect('<current>');
+      $this->messenger()->addStatus($this->t('Element %title updated.', [
+        '%title' => $element['#title'],
+      ], options: ['context' => 'ai_screening_webform']));
+      $form_state->setRedirect(
+        'ai_screening_webform.webform_elements',
+        [
+          'webform' => $webform->id(),
+        ],
+        [
+          // Add fragment ID matching the table row ID.
+          'fragment' => $webform->id() . '-' . $element['#webform_key'],
+        ]
+      );
     }
     catch (\Exception $exception) {
       $this->messenger()->addError($exception->getMessage());

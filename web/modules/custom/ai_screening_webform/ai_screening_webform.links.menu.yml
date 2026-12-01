@@ -1,0 +1,7 @@
+ai_screening_webform.admin:
+  title: "AI Screening webform"
+  description: "Edit webform elements"
+
+  # Add to /admin
+  parent: system.admin
+  route_name: ai_screening_webform.webform_index

@@ -1,8 +1,8 @@
 ai_screening_webform.webform_index:
   path: "/admin/ai-screening/webform"
   defaults:
-    _title: "Webforms"
     _controller: 'Drupal\ai_screening_webform\Controller\WebformController::index'
+    _title_callback: 'Drupal\ai_screening_webform\Controller\WebformController::indexTitle'
   requirements:
     _permission: "administer webform elements"
 

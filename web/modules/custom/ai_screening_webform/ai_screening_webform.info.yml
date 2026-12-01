@@ -1,5 +1,5 @@
-name: "ai_screening_webform"
+name: "AI Screening webform"
 type: module
-description: "ai_screening_webform"
+description: "AI Screening webform"
 package: Custom
 core_version_requirement: ^11
