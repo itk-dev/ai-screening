@@ -24,6 +24,15 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * }
  */
 final class WebformElementForm extends FormBase {
+  /**
+   * List of fields that use a text format.
+   *
+   * @see self::getWebformElementTextFormat().
+   */
+  private const array TEXT_FORMAT_FIELDS = [
+    'description',
+    'help',
+  ];
 
   /**
    * {@inheritdoc}
@@ -52,11 +61,7 @@ final class WebformElementForm extends FormBase {
 
     $addElement = function (string $key, TranslatableMarkup $title) use (&$form, $element) {
       if ($this->currentUser()->hasPermission('administer webform element ' . $key) && ($element['#' . $key] ?? NULL)) {
-        $textFormat = match($key) {
-          // @todo Make this configurable.
-          'description', 'help' => 'simple_editor',
-          default => NULL,
-        };
+        $textFormat = $this->getWEbformElementTextFormat($key);
 
         $form['element'][$key] = [
           '#type' => NULL !== $textFormat ? 'text_format' : 'textfield',
@@ -191,6 +196,26 @@ final class WebformElementForm extends FormBase {
     }
 
     return $path;
+  }
+
+  /**
+   * Get the webform element text format.
+   *
+   * The format is set on
+   * /admin/structure/webform/config/elements#edit-html-editor under "Element
+   * text format".
+   *
+   * @code
+   * drush config:get webform.settings html_editor.element_format
+   * #endcode
+   */
+  private function getWebformElementTextFormat(string $key): ?string {
+    $webformElementFormat = $this->configFactory()->get('webform.settings')->get('html_editor')['element_format'] ?? NULL;
+    if (NULL === $webformElementFormat) {
+      throw new \RuntimeException('Cannot get webform element text format');
+    }
+
+    return in_array($key, self::TEXT_FORMAT_FIELDS, TRUE) ? $webformElementFormat : NULL;
   }
 
 }
