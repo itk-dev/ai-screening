@@ -1,7 +1,7 @@
-ai_screening_webform.admin:
-  title: "AI Screening webform"
-  description: "Edit webform elements"
-
-  # Add to /admin
-  parent: system.admin
+ai_screening_webform.site_setup:
+  title: Webforms
+  title_context: ai_screening_webform
+  description: Webforms
+  menu_name: main
   route_name: ai_screening_webform.webform_index
+  weight: 99

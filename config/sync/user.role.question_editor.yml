@@ -12,7 +12,11 @@ weight: 5
 is_admin: false
 permissions:
   - 'access contextual links'
-  - 'administer webform element help'
-  - 'administer webform element title'
-  - 'administer webform elements'
+  - 'ai_screening_webform edit webform element description'
+  - 'ai_screening_webform edit webform element help'
+  - 'ai_screening_webform edit webform element help_title'
+  - 'ai_screening_webform edit webform element text_no'
+  - 'ai_screening_webform edit webform element text_yes'
+  - 'ai_screening_webform edit webform element title'
+  - 'ai_screening_webform edit webform elements'
   - 'view the administration theme'

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\ai_screening_webform\Form;
 
+use Drupal\ai_screening_webform\WebformHelper;
 use Drupal\Component\Utility\NestedArray;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
@@ -24,15 +25,11 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * }
  */
 final class WebformElementForm extends FormBase {
-  /**
-   * List of fields that use a text format.
-   *
-   * @see self::getWebformElementTextFormat().
-   */
-  private const array TEXT_FORMAT_FIELDS = [
-    'description',
-    'help',
-  ];
+
+  public function __construct(
+    protected readonly WebformHelper $helper,
+  ) {
+  }
 
   /**
    * {@inheritdoc}
@@ -57,26 +54,24 @@ final class WebformElementForm extends FormBase {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
-    ['webform' => $webform, 'element' => $element] = $this->getParameters();
+    ['element' => $element] = $this->getParameters();
 
-    $addElement = function (string $key, TranslatableMarkup $title) use (&$form, $element) {
-      if ($this->currentUser()->hasPermission('administer webform element ' . $key) && ($element['#' . $key] ?? NULL)) {
-        $textFormat = $this->getWEbformElementTextFormat($key);
+    foreach ($this->helper->getElementFields() as $key => $field) {
+      $value = trim((string) ($element['#' . $key] ?? NULL));
+      // Only non-empty values can be edited.
+      if ('' !== $value && $this->helper->hasPermission('edit', $key)) {
+        $type = $field['form_type'] ?? 'textfield';
+        $textFormat = 'text_format' === $type ? $this->helper->getWebformElementTextFormat($key) : NULL;
 
         $form['element'][$key] = [
-          '#type' => NULL !== $textFormat ? 'text_format' : 'textfield',
+          '#type' => $type,
           '#format' => $textFormat,
-          '#title' => $title,
+          '#title' => $field['title'] ?? $key,
           '#required' => TRUE,
-          '#default_value' => $element['#' . $key],
+          '#default_value' => $value,
         ];
       }
-    };
-
-    $addElement('title', $this->t('Title', options: ['context' => 'ai_screening_webform']));
-    $addElement('description', $this->t('Description', options: ['context' => 'ai_screening_webform']));
-    $addElement('help_title', $this->t('Help title', options: ['context' => 'ai_screening_webform']));
-    $addElement('help', $this->t('Help text', options: ['context' => 'ai_screening_webform']));
+    }
 
     if (0 === count($form['element'] ?? [])) {
       // No fields are editable by the user.
@@ -87,6 +82,16 @@ final class WebformElementForm extends FormBase {
     $form['element'] += [
       '#type' => 'container',
       '#tree' => TRUE,
+
+      'message' => [
+        '#theme' => 'status_messages',
+        '#message_list' => [
+          'status' => [
+            $this->t('Note that you should not change the meaning of a text.', options: ['context' => 'ai_screening_webform']),
+          ],
+        ],
+        '#weight' => -87,
+      ],
     ];
 
     $form['actions'] = [
@@ -113,7 +118,7 @@ final class WebformElementForm extends FormBase {
       }
 
       $elements = $webform->getElementsDecoded();
-      $parents = $this->getElementParents($element, $webform);
+      $parents = $this->helper->getElementParents($element, $webform);
 
       $currentElement = NestedArray::getValue($elements, $parents);
       foreach ($elementValues as $key => $value) {
@@ -165,57 +170,6 @@ final class WebformElementForm extends FormBase {
     }
 
     return ['webform' => $webform, 'element' => $element];
-  }
-
-  /**
-   * Get parents for element in webform elements array.
-   *
-   * @param WebformElement $element
-   *   The webform element.
-   * @param \Drupal\webform\WebformInterface $webform
-   *   The webform.
-   * @param bool $includeSelf
-   *   If set, the elements key will be included in the result.
-   *
-   * @return non-empty-array
-   *   The parents for the element, i.e. the path to the element in the
-   *   webform's elements array.
-   */
-  private function getElementParents(array $element, WebformInterface $webform, bool $includeSelf = TRUE): array {
-    $depth = $element['#webform_depth'] ?? 0;
-    $path = [];
-    if ($includeSelf) {
-      array_unshift($path, $element['#webform_key']);
-    }
-    $current = $element;
-    while (NULL !== $current && $depth > 0) {
-      $parentKey = $current['#webform_parent_key'];
-      array_unshift($path, $parentKey);
-      $current = $webform->getElement($parentKey);
-      $depth--;
-    }
-
-    return $path;
-  }
-
-  /**
-   * Get the webform element text format.
-   *
-   * The format is set on
-   * /admin/structure/webform/config/elements#edit-html-editor under "Element
-   * text format".
-   *
-   * @code
-   * drush config:get webform.settings html_editor.element_format
-   * #endcode
-   */
-  private function getWebformElementTextFormat(string $key): ?string {
-    $webformElementFormat = $this->configFactory()->get('webform.settings')->get('html_editor')['element_format'] ?? NULL;
-    if (NULL === $webformElementFormat) {
-      throw new \RuntimeException('Cannot get webform element text format');
-    }
-
-    return in_array($key, self::TEXT_FORMAT_FIELDS, TRUE) ? $webformElementFormat : NULL;
   }
 
 }

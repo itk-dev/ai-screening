@@ -4,7 +4,7 @@ ai_screening_webform.webform_index:
     _controller: 'Drupal\ai_screening_webform\Controller\WebformController::index'
     _title_callback: 'Drupal\ai_screening_webform\Controller\WebformController::indexTitle'
   requirements:
-    _permission: "administer webform elements"
+    _permission: "ai_screening_webform edit webform elements"
 
 ai_screening_webform.webform_elements:
   path: "/admin/ai-screening/webform/{webform}"
@@ -16,7 +16,7 @@ ai_screening_webform.webform_elements:
       webform:
         type: "entity:webform"
   requirements:
-    _permission: "administer webform elements"
+    _permission: "ai_screening_webform edit webform elements"
 
 ai_screening_webform.webform_element:
   path: "/admin/ai-screening/webform/{webform}/{element}"
@@ -28,4 +28,4 @@ ai_screening_webform.webform_element:
       webform:
         type: "entity:webform"
   requirements:
-    _permission: "administer webform elements"
+    _permission: "ai_screening_webform edit webform elements"
