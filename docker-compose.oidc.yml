@@ -23,6 +23,8 @@ services:
         "--user-claims",
         '{"sub": "editor", "name": "Editor", "email": "editor@example.com", "role": ["Redaktoer"]}',
         "--user-claims",
+        '{"sub": "question editor", "name": "Question editor", "email": "question-editor@example.com", "role": ["question_editor"]}',
+        "--user-claims",
         '{"sub": "another editor", "name": "Another editor", "email": "another-editor@example.com", "role": ["Redaktoer"]}',
         "--user-claims",
         '{"sub": "user", "name": "User", "email": "user@example.com", "role": ["Bruger"]}',

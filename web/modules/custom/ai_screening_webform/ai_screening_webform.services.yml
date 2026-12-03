@@ -1,0 +1,11 @@
+services:
+  _defaults:
+    autowire: true
+
+  logger.channel.ai_screening_webform:
+    parent: logger.channel_base
+    arguments: ["ai_screening_webform"]
+
+  Drupal\ai_screening_webform\WebformHelper:
+
+  Drupal\ai_screening_webform\Permissions:

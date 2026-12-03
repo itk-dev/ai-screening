@@ -1,0 +1,14 @@
+uuid: 2c7dc612-f642-4dce-9d0f-539ccac2edcd
+langcode: da
+status: true
+dependencies:
+  config:
+    - user.role.question_editor
+  module:
+    - user
+id: user_remove_role_action.question_editor
+label: 'Remove the Question editor role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: question_editor

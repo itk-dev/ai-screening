@@ -1,0 +1,31 @@
+ai_screening_webform.webform_index:
+  path: "/admin/ai-screening/webform"
+  defaults:
+    _controller: 'Drupal\ai_screening_webform\Controller\WebformController::index'
+    _title_callback: 'Drupal\ai_screening_webform\Controller\WebformController::indexTitle'
+  requirements:
+    _permission: "ai_screening_webform edit webform elements"
+
+ai_screening_webform.webform_elements:
+  path: "/admin/ai-screening/webform/{webform}"
+  defaults:
+    _controller: 'Drupal\ai_screening_webform\Controller\WebformController::elements'
+    _title_callback: 'Drupal\ai_screening_webform\Controller\WebformController::elementsTitle'
+  options:
+    parameters:
+      webform:
+        type: "entity:webform"
+  requirements:
+    _permission: "ai_screening_webform edit webform elements"
+
+ai_screening_webform.webform_element:
+  path: "/admin/ai-screening/webform/{webform}/{element}"
+  defaults:
+    _form: 'Drupal\ai_screening_webform\Form\WebformElementForm'
+    _title_callback: 'Drupal\ai_screening_webform\Form\WebformElementForm::getTitle'
+  options:
+    parameters:
+      webform:
+        type: "entity:webform"
+  requirements:
+    _permission: "ai_screening_webform edit webform elements"

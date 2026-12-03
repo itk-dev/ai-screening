@@ -15,3 +15,5 @@ role_mappings:
     - Redaktoer
   administrator:
     - Administrator
+  question_editor:
+    - question_editor

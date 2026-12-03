@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+- [PR-142](https://github.com/itk-dev/ai-screening/pull/142)
+  - Added Question editor role
+  - Added controllers to let question editors edit some webform element properties
+
 ## [0.6.2] - 2026-11-30
 
 - [PR-143](https://github.com/itk-dev/ai-screening/pull/143)

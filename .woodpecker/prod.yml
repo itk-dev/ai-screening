@@ -37,6 +37,7 @@ steps:
         - itkdev-docker-compose-server run --rm phpfpm vendor/bin/drush --yes locale:import-all            --type=not-customized --override=not-customized ../web/modules/custom/ai_screening_project/translations/
         - itkdev-docker-compose-server run --rm phpfpm vendor/bin/drush --yes locale:import-all            --type=not-customized --override=not-customized ../web/modules/custom/ai_screening_project_track/translations/
         - itkdev-docker-compose-server run --rm phpfpm vendor/bin/drush --yes locale:import-all            --type=not-customized --override=not-customized ../web/modules/custom/ai_screening_reports/translations/
+        - itkdev-docker-compose-server run --rm phpfpm vendor/bin/drush --yes locale:import-all            --type=not-customized --override=not-customized ../web/modules/custom/ai_screening_webform/translations/
         - itkdev-docker-compose-server run --rm phpfpm vendor/bin/drush --yes locale:import-all            --type=not-customized --override=not-customized ../web/themes/custom/itkdev/itkdev_base_theme/translations/
         - itkdev-docker-compose-server run --rm phpfpm vendor/bin/drush --yes locale:import-all            --type=not-customized --override=not-customized ../web/themes/custom/itkdev/itkdev_project_theme/translations/
 
