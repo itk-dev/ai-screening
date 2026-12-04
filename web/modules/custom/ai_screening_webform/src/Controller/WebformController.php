@@ -73,7 +73,7 @@ final class WebformController extends ControllerBase {
     ];
     $rows = [];
 
-    $appendRows = function (array $element, int $level = 0, ?string $elementKey = NULL) use ($webform, $header, &$rows, &$appendRows) {
+    $appendRows = function (array $element, string $elementKey, int $level = 0) use ($webform, $header, &$rows, &$appendRows) {
       $children = Element::children($element);
       $row = [
         'title' => [
@@ -119,7 +119,7 @@ final class WebformController extends ControllerBase {
       }
       $rows[] = [
         'data' => $row,
-        'id' => $webform->id() . '-' . ($elementKey ?? uniqid('element')),
+        'id' => $webform->id() . '-' . $elementKey,
       ];
 
       foreach ($children as $child) {
@@ -127,8 +127,8 @@ final class WebformController extends ControllerBase {
       }
     };
 
-    foreach ($elements as $element) {
-      $appendRows($element);
+    foreach ($elements as $elementKey => $element) {
+      $appendRows($element, elementKey: $elementKey);
     }
 
     if ($webform->access('update')) {
