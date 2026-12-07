@@ -19,7 +19,7 @@ jobs:
           - translation:module-translations:export
           - translation:theme-translations:export
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         # https://github.com/actions/checkout/issues/881
         # https://github.com/actions/checkout/issues/504
         # https://github.com/actions/checkout?tab=readme-ov-file#checkout-pull-request-head-commit-instead-of-merge-commit

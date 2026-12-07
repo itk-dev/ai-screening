@@ -11,5 +11,5 @@ services:
       - "traefik.http.routers.www_${COMPOSE_PROJECT_NAME:?}.middlewares=non_www"
 
       - traefik.http.middlewares.non_www.redirectregex.regex=^(http|https)?://(?:www\.)?(.+)
-      - traefik.http.middlewares.non_www.redirectregex.replacement=https://$${2}
+      - traefik.http.middlewares.non_www.redirectregex.replacement=https://$${2:?}
       - traefik.http.middlewares.non_www.redirectregex.permanent=true
