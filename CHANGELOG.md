@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning].
   - Added Question editor role
   - Added controllers to let question editors edit some webform element properties
 
+## [0.6.3] - 2026-12-07
+
+- [PR-144](https://github.com/itk-dev/ai-screening/pull/144)
+  Security update
+
 ## [0.6.2] - 2026-11-30
 
 - [PR-143](https://github.com/itk-dev/ai-screening/pull/143)
@@ -350,7 +355,8 @@ and this project adheres to [Semantic Versioning].
 
 [Keep a Changelog]: https://keepachangelog.com/en/1.1.0/
 [Semantic Versioning]: https://semver.org/spec/v2.0.0.html
-[Unreleased]: https://github.com/itk-dev/ai-screening/compare/0.6.2...HEAD
+[Unreleased]: https://github.com/itk-dev/ai-screening/compare/0.6.3...HEAD
+[0.6.3]: https://github.com/itk-dev/ai-screening/compare/0.6.2...0.6.3
 [0.6.2]: https://github.com/itk-dev/ai-screening/compare/0.6.1...0.6.2
 [0.6.1]: https://github.com/itk-dev/ai-screening/compare/0.6.0...0.6.1
 [0.6.0]: https://github.com/itk-dev/ai-screening/compare/0.5.8...0.6.0
