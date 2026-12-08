@@ -43,3 +43,11 @@ translate "webform", say, to something other than "webformular" in the context o
 > [!WARNING]
 > It turns out that our current translation setup does out handle contexts! We may add
 > <https://github.com/itk-dev/drupal_translation_extractor/> the the mix to handle them.
+
+## Tests
+
+We have some tests for the stuff in this module:
+
+``` shell
+docker compose exec phpfpm vendor/bin/phpunit web/modules/custom/ai_screening_webform/tests/
+```

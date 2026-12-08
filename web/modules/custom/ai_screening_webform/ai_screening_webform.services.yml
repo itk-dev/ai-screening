@@ -6,6 +6,12 @@ services:
     parent: logger.channel_base
     arguments: ["ai_screening_webform"]
 
+  Drupal\ai_screening_webform\ConfigHelper:
+
   Drupal\ai_screening_webform\WebformHelper:
 
   Drupal\ai_screening_webform\Permissions:
+
+  Drupal\ai_screening_webform\Config\WebformElementOverrides:
+    tags:
+      - { name: config.factory.override, priority: 5 }

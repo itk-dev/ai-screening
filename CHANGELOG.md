@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+- [PR-146](https://github.com/itk-dev/ai-screening/pull/146)
+  Added webform element property overrides
 - [PR-147](https://github.com/itk-dev/ai-screening/pull/147)
   Added ITK Feedback Client module
 - [PR-142](https://github.com/itk-dev/ai-screening/pull/142)

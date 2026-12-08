@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\ai_screening_webform\Controller;
 
+use Drupal\ai_screening_webform\ConfigHelper;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Link;
@@ -19,6 +20,7 @@ final class WebformController extends ControllerBase {
 
   public function __construct(
     private readonly EntityTypeManagerInterface $entityManager,
+    private readonly ConfigHelper $configHelper,
   ) {
   }
 
@@ -74,6 +76,7 @@ final class WebformController extends ControllerBase {
     $rows = [];
 
     $appendRows = function (array $element, string $elementKey, int $level = 0) use ($webform, $header, &$rows, &$appendRows) {
+      $overriddenValues = $this->configHelper->getOverrideValues($webform, $elementKey);
       $children = Element::children($element);
       $row = [
         'title' => [
@@ -81,7 +84,7 @@ final class WebformController extends ControllerBase {
             // @todo There must be a better way to indent content!
             '#type' => 'container',
             'title' => [
-              '#markup' => $element['#title'] ?? $elementKey,
+              '#markup' => $overriddenValues['title'] ?? $element['#title'] ?? $elementKey,
             ],
             '#attributes' => [
               'style' => sprintf('padding-left: %dem', $level),
