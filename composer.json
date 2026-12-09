@@ -29,6 +29,7 @@
         "drupal/twig_tweak": "^3.4",
         "drupal/webform": "^6.0@dev",
         "drush/drush": "^13.2",
+        "itk-dev/itk-feedback-client": "^1.0",
         "thecodingmachine/safe": "^2.5"
     },
     "require-dev": {

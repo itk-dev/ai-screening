@@ -46,3 +46,15 @@ $settings['locale_custom_strings_da'][''] = [
   'Log in with @client_title' => 'Medarbejderlogin',
 ];
 ```
+
+## ITK Feedback
+
+The [ITK Feedback Client module](https://github.com/itk-dev/itk-feedback-client) is available and can be installed if
+needed (it has been added to `$settings['config_exclude_modules']` and is thus ignored by config import and export):
+
+``` shell
+drush pm:install itk_feedback_client
+```
+
+Define [client configuration](https://github.com/itk-dev/itk-feedback-client#configuration) in `.env.local`, cf.
+<https://github.com/itk-dev/itk-feedback-client#configuration>.
