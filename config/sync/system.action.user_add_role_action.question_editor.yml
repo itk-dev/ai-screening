@@ -1,0 +1,14 @@
+uuid: c9ee1f37-acf6-496f-842c-bda14d3c7d2e
+langcode: da
+status: true
+dependencies:
+  config:
+    - user.role.question_editor
+  module:
+    - user
+id: user_add_role_action.question_editor
+label: 'Add the Question editor role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: question_editor

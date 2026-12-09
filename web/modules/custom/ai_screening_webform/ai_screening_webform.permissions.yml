@@ -1,0 +1,5 @@
+ai_screening_webform edit webform elements:
+  title: "Edit webform elements"
+
+permission_callbacks:
+  - Drupal\ai_screening_webform\Permissions

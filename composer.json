@@ -23,6 +23,7 @@
         "drupal/field_group": "^4.0",
         "drupal/group": "^3.3",
         "drupal/hook_event_dispatcher": "^4.2",
+        "drupal/locale_translation_context": "^2.0",
         "drupal/openid_connect": "dev-3452009-drupal-11-compatibility",
         "drupal/publishcontent": "^1.7",
         "drupal/twig_tweak": "^3.4",
@@ -78,6 +79,16 @@
             "phpstan/extension-installer": true,
             "symfony/runtime": true,
             "tbachert/spi": true
+        },
+        "policy": {
+            "abandoned": {
+                "ignore": {
+                    "doctrine/common": {
+                        "reason": "Pulled in(directly) by drupal/webprofiler (cf. https://git.drupalcode.org/project/devel/-/work_items/3311556).",
+                        "on-audit": true
+                    }
+                }
+            }
         },
         "sort-packages": true
     },

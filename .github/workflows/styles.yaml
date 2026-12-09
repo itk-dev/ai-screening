@@ -15,23 +15,26 @@ name: Styles
 
 on:
   pull_request:
+    paths: &paths
+      - "web/themes/custom/**/css/**/*.css"
+      - "web/themes/custom/**/css/**/*.scss"
+      - "docker-compose.yml"
   push:
     branches:
       - main
       - develop
+    paths: *paths
 
 jobs:
   styles-lint:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Create docker network
         run: |
           docker network create frontend
 
       - run: |
-          docker compose run --rm prettier 'web/themes/custom/**/css/**/*.{css,scss}' --check
+          docker compose run --rm prettier --no-editorconfig 'web/themes/custom/**/css/**/*.{css,scss}' --check
