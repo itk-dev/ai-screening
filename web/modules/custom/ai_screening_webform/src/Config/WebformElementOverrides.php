@@ -148,17 +148,13 @@ class WebformElementOverrides implements ConfigFactoryOverrideInterface {
   private function shouldOverride(): bool {
     $requestPath = $this->requestStack->getCurrentRequest()?->getRequestUri();
 
-    // Filling in a webform.
-    if (str_starts_with($requestPath, '/webform/')) {
-      return TRUE;
-    }
-
-    // Editing a webform submission.
-    if (preg_match('@^/admin/structure/webform/manage/[^/]+/submission/@', $requestPath)) {
-      return TRUE;
-    }
-
-    return FALSE;
+    // We use `x` (PCRE_EXTENDED) to make the regex a little easier to read (cf.
+    // https://www.php.net/manual/en/reference.pcre.pattern.modifiers.php)
+    return preg_match('@^
+      /webform/[^/]+                                    # Filling in a webform
+      |                                                 # or
+      /admin/structure/webform/manage/[^/]+/submission/ # Editing a webform submission
+    @x', $requestPath);
   }
 
 }
