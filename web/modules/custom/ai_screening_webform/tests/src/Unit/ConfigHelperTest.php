@@ -29,7 +29,7 @@ final class ConfigHelperTest extends UnitTestCase {
     $container = new ContainerBuilder();
     \Drupal::setContainer($container);
 
-    $configName = 'ai_screening_webform.webform_element_settings';
+    $configName = 'ai_screening_webform.settings';
     $config = new ImmutableConfig(
       name: $configName,
       storage:  $this->getMockBuilder(StorageInterface::class)

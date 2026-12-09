@@ -85,6 +85,9 @@ private-files/
 # Ignore contrib modules
 /web/modules/contrib
 
+# Ignore some config that is written on config export
+/config/sync/ai_screening_webform.settings.yml
+
 .env.local
 .env.docker.local
 node_modules/

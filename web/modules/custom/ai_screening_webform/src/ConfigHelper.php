@@ -10,7 +10,7 @@ use Drupal\webform\WebformInterface;
  */
 class ConfigHelper {
 
-  public const CONFIG_NAME = 'ai_screening_webform.webform_element_settings';
+  public const CONFIG_NAME = 'ai_screening_webform.settings';
 
   public function __construct(
     private readonly ConfigFactoryInterface $configFactory,

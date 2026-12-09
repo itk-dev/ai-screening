@@ -1,0 +1,43 @@
+# Schema for the configuration files of the AI Screening webform module.
+ai_screening_webform.settings:
+  type: config_object
+  label: "AI Screening webform settings"
+  mapping:
+    webform:
+      label: Webforms
+      type: sequence
+      sequence:
+        type: ai_screening_webform.webform.[%key]
+
+ai_screening_webform.webform.*:
+  type: config_object
+  label: Webform
+  mapping:
+    element:
+      label: Elements
+      type: sequence
+      sequence:
+        type: ai_screening_webform.webform.element.[%key]
+
+ai_screening_webform.webform.element.*:
+  type: config_object
+  label: Element
+  mapping:
+    description:
+      label: Description
+      type: string
+    help:
+      label: Help
+      type: string
+    help_title:
+      label: Help title
+      type: string
+    text_no:
+      label: No text
+      type: string
+    text_yes:
+      label: Yes text
+      type: string
+    title:
+      label: Title
+      type: string

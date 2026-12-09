@@ -33,6 +33,7 @@
         "thecodingmachine/safe": "^2.5"
     },
     "require-dev": {
+        "drupal/config_inspector": "^2.1",
         "drupal/content_fixtures": "^3.2",
         "drupal/core-dev": "^11.2",
         "drupal/masquerade": "^2.0",
