@@ -31,10 +31,16 @@ final class WebformController extends ControllerBase {
     $webforms = $this->loadWebforms();
     $header = [
       'title' => $this->t('Title', options: ['context' => 'ai_screening_webform']),
+      'description' => $this->t('Description', options: ['context' => 'ai_screening_webform']),
       'actions' => $this->t('Actions', options: ['context' => 'ai_screening_webform']),
     ];
     $rows = array_map(fn (WebformInterface $webform): array => [
       'title' => $webform->label(),
+      'description' => [
+        'data' => [
+          '#markup' => $webform->getDescription(),
+        ],
+      ],
       'actions' => [
         'data' => [
           '#type' => 'operations',
