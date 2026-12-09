@@ -7,7 +7,6 @@ namespace Drupal\ai_screening_webform\Controller;
 use Drupal\ai_screening_webform\ConfigHelper;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
-use Drupal\Core\Link;
 use Drupal\Core\Render\Element;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
@@ -138,19 +137,6 @@ final class WebformController extends ControllerBase {
 
     foreach ($elements as $elementKey => $element) {
       $appendRows($element, elementKey: $elementKey);
-    }
-
-    if ($webform->access('update')) {
-      $build['actions']['edit_webform'] = Link::createFromRoute(
-        $this->t('Edit webform', options: ['context' => 'ai_screening_webform']),
-        'entity.webform.edit_form',
-        [
-          'webform' => $webform->id(),
-        ],
-      )->toRenderable() + [
-          // @fixme: The action-link class (probably) depends on a specific theme.
-        '#attributes' => ['class' => ['action-link']],
-      ];
     }
 
     // https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21Element%21Table.php/class/Table/11.x
