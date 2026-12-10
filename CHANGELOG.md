@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning].
 - [PR-142](https://github.com/itk-dev/ai-screening/pull/142)
   - Added Question editor role
   - Added controllers to let question editors edit some webform element properties
+- [PR-141](https://github.com/itk-dev/ai-screening/pull/141)
+  - Stop composer install when a patch does not apply
+    (`composer-exit-on-patch-failure`)
 
 ## [0.6.4] - 2026-12-09
 
