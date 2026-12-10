@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+- [PR-147](https://github.com/itk-dev/ai-screening/pull/147)
+  Added ITK Feedback Client module
 - [PR-142](https://github.com/itk-dev/ai-screening/pull/142)
   - Added Question editor role
   - Added controllers to let question editors edit some webform element properties

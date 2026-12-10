@@ -881,6 +881,7 @@ $settings['config_exclude_modules'] = [
   'potx',
   'content_fixtures',
   'ai_screening_fixtures_base',
+  'itk_feedback_client',
 ];
 
 // See https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Template%21TwigSandboxPolicy.php/11.x

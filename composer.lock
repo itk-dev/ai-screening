@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4d5e1701fe992499f7b152f9234b8593",
+    "content-hash": "bdab29bf3f642a4e793320ac42c2bd6c",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -2938,6 +2938,45 @@
                 }
             ],
             "time": "2026-10-17T23:49:46+00:00"
+        },
+        {
+            "name": "itk-dev/itk-feedback-client",
+            "version": "1.0.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/itk-dev/itk-feedback-client.git",
+                "reference": "88e53d7a8961ef2fdb116c74ad4faa8f39b48707"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/itk-dev/itk-feedback-client/zipball/88e53d7a8961ef2fdb116c74ad4faa8f39b48707",
+                "reference": "88e53d7a8961ef2fdb116c74ad4faa8f39b48707",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.2",
+                "symfony/event-dispatcher": "^6 || ^7",
+                "symfony/http-foundation": "^6 || ^7",
+                "symfony/http-kernel": "^6 || ^7"
+            },
+            "type": "drupal-module",
+            "autoload": {
+                "psr-4": {
+                    "ItkDev\\ItkFeedbackClient\\": "src/",
+                    "ItkDev\\ItkFeedbackClientBundle\\": "symfony/src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Lightweight client for embedding the Itk Feedback widget on Symfony and Drupal sites",
+            "support": {
+                "issues": "https://github.com/itk-dev/itk-feedback-client/issues",
+                "source": "https://github.com/itk-dev/itk-feedback-client/tree/1.0.5"
+            },
+            "time": "2026-05-11T11:00:29+00:00",
+            "published-time": "2026-05-11T11:04:20+00:00"
         },
         {
             "name": "justinrainbow/json-schema",
