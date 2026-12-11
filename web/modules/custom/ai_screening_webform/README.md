@@ -34,6 +34,39 @@ used to edit an element on a specific form.
 > A Question editor cannot create new texts, but can only edit existing (non-empty) texts. Adding new texts or otherwise
 > changing (or adding) a question (i.e. a webform element) is still a development task.
 
+### Technical details
+
+Overridden webform element properties are stored in the `ai_screening_webform.settings` configuration (which is ignored
+on config import and ignored by Git). Overrides for an element with key `my_element` on the webform `my_webform` are
+stored like
+
+``` yaml
+# ai_screening_webform.settings.yml
+webform:
+  my_webform:
+    element:
+      my_element:
+        title: 'I prefer this title'
+        help: 'Please enter a proper value'
+```
+
+> [!NOTE]
+> Notice that we use only the element key and not where in the webform the element is actually placed, e.g. if it's
+> inside a "Wizard page" element. This makes it possible to change the webform structure without breaking overrides for
+> elements.
+
+The configuration is described by the schema in
+[`ai_screening_webform.schema.yml`](./config/schema/ai_screening_webform.schema.yml), and the current configuration can
+be validated by the [Configuration Inspector module](https://www.drupal.org/project/config_inspector):
+
+``` shell
+docker compose exec phpfpm vendor/bin/drush --yes pm:install config_inspector
+open $(docker compose exec phpfpm vendor/bin/drush browse admin/reports/config-inspector/ai_screening_webform.settings/list)
+```
+
+(`config_inspector` is a development requirement only and has been added to `$settings['config_exclude_modules']` in
+`settings.php`.)
+
 ## Translations
 
 This module enables editing of _webforms_ and _webform elements_ and internally we use those terms. However, the end
@@ -43,3 +76,14 @@ translate "webform", say, to something other than "webformular" in the context o
 > [!WARNING]
 > It turns out that our current translation setup does out handle contexts! We may add
 > <https://github.com/itk-dev/drupal_translation_extractor/> the the mix to handle them.
+
+## Tests
+
+We have some tests for the stuff in this module:
+
+``` shell
+docker compose exec phpfpm vendor/bin/phpunit web/modules/custom/ai_screening_webform/tests/
+```
+
+> [!CAUTION]
+> The tests are still work in progress and doesn't yet add much value.

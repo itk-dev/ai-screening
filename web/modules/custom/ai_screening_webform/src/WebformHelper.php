@@ -45,6 +45,7 @@ class WebformHelper {
 
     $fields['help'] = [
       'title' => $this->t('Help text'),
+      'form_type' => 'text_format',
     ];
 
     $fields['text_yes'] = [

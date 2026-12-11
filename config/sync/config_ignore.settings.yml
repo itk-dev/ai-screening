@@ -3,5 +3,5 @@ _core:
 mode: intermediate
 ignored_config_entities:
   import:
-    - 'webform.webform.*'
+    - ai_screening_webform.settings
   export: {  }

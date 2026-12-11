@@ -14,6 +14,7 @@ includes:
         - ai_screening_project
         - ai_screening_project_track
         - ai_screening_reports
+        - ai_screening_webform
 
       TRANSLATION_THEMES:
         - itkdev_base_theme
