@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-11
+
 - [PR-146](https://github.com/itk-dev/ai-screening/pull/146)
   Added webform element property overrides
 - [PR-147](https://github.com/itk-dev/ai-screening/pull/147)
@@ -368,7 +370,8 @@ and this project adheres to [Semantic Versioning].
 
 [Keep a Changelog]: https://keepachangelog.com/en/1.1.0/
 [Semantic Versioning]: https://semver.org/spec/v2.0.0.html
-[Unreleased]: https://github.com/itk-dev/ai-screening/compare/0.6.4...HEAD
+[Unreleased]: https://github.com/itk-dev/ai-screening/compare/0.7.0...HEAD
+[0.7.0]: https://github.com/itk-dev/ai-screening/compare/0.6.4...0.7.0
 [0.6.4]: https://github.com/itk-dev/ai-screening/compare/0.6.3...0.6.4
 [0.6.3]: https://github.com/itk-dev/ai-screening/compare/0.6.2...0.6.3
 [0.6.2]: https://github.com/itk-dev/ai-screening/compare/0.6.1...0.6.2
