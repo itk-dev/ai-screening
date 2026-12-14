@@ -8,6 +8,7 @@ use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Config\ConfigFactoryOverrideInterface;
 use Drupal\Core\Config\StorageInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
@@ -107,19 +108,25 @@ class WebformElementOverrides implements ConfigFactoryOverrideInterface {
   private function applyOverrides(array $data, string $webform) {
     $arrayIterator = new \RecursiveArrayIterator($data);
     $iterator = new \RecursiveIteratorIterator($arrayIterator, \RecursiveIteratorIterator::CHILD_FIRST);
-    foreach ($iterator as $k => $v) {
-      if (is_array($v) && array_key_exists('#type', $v)) {
-        $defaultValues = $this->configHelper->getOverrideValues($webform, $k);
-        if ($defaultValues) {
-          foreach ($defaultValues as $defaultKey => $defaultValue) {
-            $defaultKey = '#' . $defaultKey;
-            if (isset($defaultValue['value'])) {
-              $defaultValue = $defaultValue['value'];
+    foreach ($iterator as $elementKey => $element) {
+      if (is_array($element) && array_key_exists('#type', $element)) {
+        $overrideValues = $this->configHelper->getOverrideValues($webform, $elementKey);
+        if ($overrideValues) {
+          foreach ($overrideValues as $overrideKey => $overrideValue) {
+            $overrideKey = '#' . $overrideKey;
+            if (isset($overrideValue['value'])) {
+              $overrideValue = $overrideValue['value'];
             }
-            if (array_key_exists($defaultKey, $v)) {
-              $v[$defaultKey] = $defaultValue;
+            if (array_key_exists($overrideKey, $element)) {
+              $element[$overrideKey] = $overrideValue;
             }
           }
+
+          // Set a good default value for "More title".
+          if (isset($element['#more']) && !isset($element['#more_title'])) {
+            $element['#more_title'] = (new TranslatableMarkup('Help on response for @title', ['@title' => $element['#title']]))->render();
+          }
+
           // Get the current depth and traverse back up the tree, saving the
           // modifications.
           $currentDepth = $iterator->getDepth();
@@ -128,7 +135,7 @@ class WebformElementOverrides implements ConfigFactoryOverrideInterface {
             $subIterator = $iterator->getSubIterator($subDepth);
             // If we are on the level we want to change, use the replacements
             // ($value) otherwise set the key to the parent iterators value.
-            $subIterator->offsetSet($subIterator->key(), ($subDepth === $currentDepth ? $v : $iterator->getSubIterator(($subDepth + 1))->getArrayCopy()));
+            $subIterator->offsetSet($subIterator->key(), ($subDepth === $currentDepth ? $element : $iterator->getSubIterator(($subDepth + 1))->getArrayCopy()));
           }
 
         }

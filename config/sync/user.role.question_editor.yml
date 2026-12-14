@@ -15,6 +15,7 @@ permissions:
   - 'ai_screening_webform edit webform element description'
   - 'ai_screening_webform edit webform element help'
   - 'ai_screening_webform edit webform element help_title'
+  - 'ai_screening_webform edit webform element more'
   - 'ai_screening_webform edit webform element text_no'
   - 'ai_screening_webform edit webform element text_yes'
   - 'ai_screening_webform edit webform element title'

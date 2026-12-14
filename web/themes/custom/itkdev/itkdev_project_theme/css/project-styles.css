@@ -15,6 +15,7 @@
   --theme-warning-border: #fcd34d;
   --theme-error: #fef2f2;
   --theme-error-border: #dc2626;
+  --theme-info-border: #ccc1de;
 }
 
 .alert-success {
@@ -261,5 +262,22 @@ td {
       display: inline-block;
       vertical-align: middle;
     }
+  }
+}
+
+details.ai-screening--help-on-questions {
+  /* @todo Add some proper styling of "Hjælpetekst" */
+  /* https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary#changing_the_summarys_icon */
+
+  border: solid 1px var(--theme-info-border);
+  padding: 1em;
+  margin-bottom: 1em;
+
+  summary {
+    font-weight: bold;
+  }
+
+  .content {
+    margin-top: 1em;
   }
 }

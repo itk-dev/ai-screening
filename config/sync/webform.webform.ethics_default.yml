@@ -20,6 +20,7 @@ elements: |-
       '#type': text_format
       '#title': '1.1 Gennemsigtighed i anvendelsen af kunstig intelligens'
       '#help': '<p>Aarhus Kommune ønsker at gøre det tydeligt, hvordan en kunstig intelligens har medvirket i bearbejdningen af borgernes data eller i udformningen af et svar til borgeren.</p><p>I svaret skal der redegøres for, om og hvordan dette hensyn imødekommes.</p>'
+      '#more': '<p>Overvej følgende:</p><ul><li data-list-item-id="e4a15a6a90f23eaf261ef43aa9f4d4e13">Forsøger vi at løse noget der ikke er et problem?</li><li data-list-item-id="e47a6d7e2a1d65420b4505432b99f9763">Skaber "løsningen" flere problemer end den løser?&nbsp;</li></ul>'
       '#help_display': element_before
       '#allowed_formats':
         simple_editor: simple_editor
