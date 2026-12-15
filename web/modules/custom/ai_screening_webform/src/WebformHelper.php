@@ -48,6 +48,12 @@ class WebformHelper {
       'form_type' => 'text_format',
     ];
 
+    $fields['more'] = [
+      // "Hjælpespørgsmål"
+      'title' => $this->t('Help on response'),
+      'form_type' => 'text_format',
+    ];
+
     $fields['text_yes'] = [
       'title' => $this->t('Yes text'),
       'form_type' => 'text_format',
