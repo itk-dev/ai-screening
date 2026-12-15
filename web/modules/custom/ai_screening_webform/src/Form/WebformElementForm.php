@@ -71,43 +71,47 @@ final class WebformElementForm extends ConfigFormBase {
 
     $defaultValues = $this->configHelper->getOverrideValues($webform, $element);
     foreach ($this->webformHelper->getElementFields() as $key => $field) {
+      if (!$this->webformHelper->hasPermission('edit', $key)) {
+        continue;
+      }
+
       $value = $defaultValues[$key] ?? $element['#' . $key] ?? NULL;
       if (is_array($value) && array_key_exists('value', $value)) {
         $value = $value['value'];
       }
       $value = trim((string) $value);
 
-      // Only non-empty values can be edited.
-      if ('' !== $value && $this->webformHelper->hasPermission('edit', $key)) {
-        $type = $field['form_type'] ?? 'textfield';
-        $textFormat = 'text_format' === $type ? $this->webformHelper->getWebformElementTextFormat($key) : NULL;
-        $title = $field['title'] ?? $key;
-
-        $form['element'][$key] = [
-          '#type' => $type,
-          '#format' => $textFormat,
-          '#title' => $title,
-          '#required' => TRUE,
-          '#default_value' => $value,
-        ];
-
-        $originalValue = trim((string) ($element['#' . $key] ?? NULL));
-        if ('' !== $originalValue) {
-          $form['element'][$key . '_original_value'] = [
-            '#type' => 'details',
-            '#title' => $this->t('Original value for %title', ['%title' => $title]),
-            'value' => NULL !== $textFormat
-              ? [
-                '#type' => 'processed_text',
-                '#text' => $originalValue,
-                '#format' => $textFormat,
-              ]
-              : [
-                '#markup' => $originalValue,
-              ],
-          ];
-        }
+      $originalValue = trim((string) ($element['#' . $key] ?? NULL));
+      // Only non-empty values can be overridden.
+      if ('' === $originalValue) {
+        continue;
       }
+
+      $type = $field['form_type'] ?? 'textfield';
+      $textFormat = 'text_format' === $type ? $this->webformHelper->getWebformElementTextFormat($key) : NULL;
+      $title = $field['title'] ?? $key;
+
+      $form['element'][$key] = [
+        '#type' => $type,
+        '#format' => $textFormat,
+        '#title' => $title,
+        '#required' => TRUE,
+        '#default_value' => $value,
+      ];
+
+      $form['element'][$key . '_original_value'] = [
+        '#type' => 'details',
+        '#title' => $this->t('Original value for %title', ['%title' => $title]),
+        'value' => NULL !== $textFormat
+          ? [
+            '#type' => 'processed_text',
+            '#text' => $originalValue,
+            '#format' => $textFormat,
+          ]
+          : [
+            '#markup' => $originalValue,
+          ],
+      ];
     }
 
     if (0 === count($form['element'] ?? [])) {

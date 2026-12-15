@@ -26,7 +26,9 @@ class ConfigHelper {
     $key = implode('.', $this->getWebformElementConfigPath($webform, $element));
     $value = $config->get($key);
 
-    return is_array($value) ? $value : NULL;
+    return (!is_array($value) || 0 == count($value))
+      ? NULL
+      : $value;
   }
 
   /**
